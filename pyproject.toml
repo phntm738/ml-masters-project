@@ -10,6 +10,10 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "wfdb",
+    "scikit-learn",
+    "xgboost",
+    "numpy",
+    "pandas"
 ]
 
 [dependency-groups]
@@ -28,7 +32,6 @@ app = [
 ipynb = [
     "ipykernel>=7.4.0",
     "scipy-stubs~=1.18.1",
-    "pandas",
     "seaborn",
     "jinja2"
 ]
