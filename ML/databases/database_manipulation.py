@@ -2,7 +2,8 @@ import ast
 import json
 
 import pandas as pd
-from utils import load_record
+
+from ML.utils import load_record
 
 TARGET_ORDER = ["NORM", "MI", "STTC", "CD", "HYP"]
 
@@ -93,6 +94,3 @@ def clean_all_databases():
         db = pd.read_csv(f"database_{db_name}.csv")
         db = clean_database(db)
         db.to_csv(f"database_{db_name}.csv", index=False)
-
-
-clean_all_databases()
