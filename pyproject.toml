@@ -13,7 +13,8 @@ dependencies = [
     "scikit-learn",
     "xgboost",
     "numpy",
-    "pandas"
+    "pandas",
+    "pywavelets>=1.10.0",
 ]
 
 [dependency-groups]
