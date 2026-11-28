@@ -8,6 +8,7 @@ from wfdb import Record, rdrecord
 from xgboost import XGBClassifier, XGBModel
 
 MODELS_DIR = "models"
+DATA_DIR = "data"
 RECORD_DIR = "records"
 
 
@@ -36,6 +37,22 @@ def load_model(filename: str):
         return model
 
     raise FileNotFoundError(f"No model found for {filename}")
+
+
+def save_data(filename: str, x: np.ndarray, y: np.ndarray) -> None:
+    dir_path = Path(DATA_DIR)
+    dir_path.mkdir(parents=True, exist_ok=True)
+
+    np.savez_compressed(
+        f"{dir_path}/{filename}.npz",
+        x=x,
+        y=y,
+    )
+
+
+def load_data(filename: str) -> tuple[np.ndarray, np.ndarray]:
+    d = np.load(f"{DATA_DIR}/{filename}.npz")
+    return d["x"], d["y"]
 
 
 def load_record(ecg_id: int, record_dir: str = RECORD_DIR) -> Record:
