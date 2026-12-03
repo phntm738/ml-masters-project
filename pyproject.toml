@@ -13,7 +13,8 @@ dependencies = [
     "scikit-learn",
     "xgboost",
     "numpy",
-    "pandas"
+    "pandas",
+    "ipykernel>=7.4.0",
 ]
 
 [dependency-groups]
