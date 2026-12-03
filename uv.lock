@@ -1584,6 +1584,7 @@ name = "ml-masters-project"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "ipykernel" },
     { name = "joblib" },
     { name = "numpy" },
     { name = "pandas" },
@@ -1613,6 +1614,7 @@ ipynb = [
 
 [package.metadata]
 requires-dist = [
+    { name = "ipykernel", specifier = ">=7.4.0" },
     { name = "joblib", specifier = ">=1.6.0" },
     { name = "numpy" },
     { name = "pandas" },
