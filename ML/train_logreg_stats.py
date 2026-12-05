@@ -7,7 +7,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from datavase_shortcuts import DatasetType, read_database
+from database_shortcuts import DatasetType, read_database
 from metrics import calculate_metrics
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
