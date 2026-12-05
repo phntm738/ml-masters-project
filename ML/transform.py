@@ -13,6 +13,7 @@ def dwt_transform(
     records = np.asarray(records, dtype=np.float64)
     if records.ndim != 3:
         raise ValueError(f"Expected (n, time, leads); got shape {records.shape}")
+    records = np.nan_to_num(records, nan=0.0, posinf=0.0, neginf=0.0)
 
     if normalize:
         mu = records.mean(axis=1, keepdims=True)
@@ -27,8 +28,10 @@ def dwt_transform(
         energy = np.sum(d**2, axis=1)
         std = np.std(d, axis=1)
         max_abs = np.max(np.abs(d), axis=1)
+        mean_abs = np.mean(np.abs(d), axis=1)
+        rms = np.sqrt(np.mean(d**2, axis=1))
 
-        parts.append(np.stack([energy, std, max_abs], axis=2))
+        parts.append(np.stack([energy, std, max_abs, mean_abs, rms], axis=2))
 
     features = np.concatenate(parts, axis=2)
 
