@@ -17,7 +17,6 @@ dependencies = [
     "pywavelets>=1.10.0",
     "joblib>=1.6.0",
     "pandas",
-    "ipykernel>=7.4.0",
 ]
 
 [dependency-groups]
@@ -31,6 +30,12 @@ dev = [
 app = [
     "fastapi",
     "uvicorn[standard]",
+    "sqlalchemy[asyncio]==2.*",
+    "asyncpg",
+    "alembic",
+    "pyjwt",
+    "passlib",
+    "bcrypt==4.3.0"
 ]
 
 ipynb = [
