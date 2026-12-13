@@ -58,6 +58,15 @@ testpaths = ['tests']
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Body",
+    "fastapi.Header",
+    "fastapi.Security",
+]
+
 [tool.mypy]
 mypy_path = ["src", "."]
 strict = true

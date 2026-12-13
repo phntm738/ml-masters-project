@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from lifespan import lifespan
 from routing import router
 
-app = FastAPI(lifespan=lifespan, title="ECG classificator", docs_url="/swagger")
+app = FastAPI(lifespan=lifespan, title="ECG classifier", docs_url="/swagger")
 app.include_router(router)
 
 
