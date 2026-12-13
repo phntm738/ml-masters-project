@@ -1,4 +1,4 @@
-from auth.utils import change_password, create_user, get_user, login_user
+from auth import change_password, create_user, get_user, login_user
 from database import get_session
 from database.models import User
 from fastapi import APIRouter, Depends, status
