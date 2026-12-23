@@ -1832,6 +1832,7 @@ app = [
     { name = "asyncpg" },
     { name = "bcrypt" },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "passlib" },
     { name = "pyjwt" },
     { name = "python-multipart" },
@@ -1839,7 +1840,6 @@ app = [
     { name = "uvicorn", extra = ["standard"] },
 ]
 dev = [
-    { name = "httpx" },
     { name = "mypy" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -1869,6 +1869,7 @@ app = [
     { name = "asyncpg" },
     { name = "bcrypt", specifier = "==4.3.0" },
     { name = "fastapi" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "passlib" },
     { name = "pyjwt" },
     { name = "python-multipart", specifier = ">=0.0.37" },
@@ -1876,7 +1877,6 @@ app = [
     { name = "uvicorn", extras = ["standard"] },
 ]
 dev = [
-    { name = "httpx", specifier = ">=0.29.0" },
     { name = "mypy", specifier = ">=1.11" },
     { name = "pre-commit", specifier = ">=3.8" },
     { name = "pytest", specifier = ">=8.0" },

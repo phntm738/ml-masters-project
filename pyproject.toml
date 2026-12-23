@@ -24,8 +24,7 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.6",
     "mypy>=1.11",
-    "pre-commit>=3.8",
-    "httpx>=0.29.0",
+    "pre-commit>=3.8"
 ]
 
 app = [
@@ -38,6 +37,7 @@ app = [
     "passlib",
     "bcrypt==4.3.0",
     "python-multipart>=0.0.37",
+    "httpx>=0.29.0",
 ]
 
 ipynb = [
@@ -49,6 +49,9 @@ ipynb = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/core"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/core/models" = "core/models"
 
 [tool.ruff]
 src = ["src", "."]

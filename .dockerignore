@@ -6,3 +6,8 @@ setup
 .mypy_cache
 .ruff_cache
 .pytest_cache
+docs
+EDA
+ML
+tests
+.env

@@ -1,3 +1,3 @@
-from database.setup import SessionLocal, engine, get_session
+from database.setup import SessionLocal, engine, get_session, ping_db
 
-__all__ = ["engine", "SessionLocal", "get_session"]
+__all__ = ["engine", "SessionLocal", "get_session", "ping_db"]

@@ -5,6 +5,8 @@ from urllib.parse import quote_plus
 # Service
 START_TIME = time.time()
 
+INFO = "description"
+
 DEBUG = os.environ.get("DEBUG", "False").strip().lower() == "true"
 
 # Auth
@@ -36,6 +38,7 @@ DB_URL = os.environ.get(
 
 __all__ = [
     "START_TIME",
+    "INFO",
     "DEBUG",
     "JWT_KEY",
     "DB_USER",
