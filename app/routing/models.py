@@ -1,24 +1,36 @@
 from typing import Annotated, Literal
 
 from auth import get_user
-from database.models import User
-from fastapi import APIRouter, Depends, File, Query, UploadFile
+from database import get_session
+from database.models import Model, ModelRequest, User
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from models.responses import ModelDataItem
 from pydantic import Field
 from services.classification import classify_csv
+from services.models import get_model_by_name, get_supported_model_names
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from core.predict import DEFAULT_MODEL, MODEL_DIR, MODEL_SPECS
+from core.predict import DEFAULT_MODEL
 
 router = APIRouter(tags=["Service"])
 Result5 = Annotated[list[Literal[0, 1]], Field(min_length=5, max_length=5)]
 
 
 @router.get("/list-models", summary="Список моделей с локальными файлами")
-def list_models() -> list[ModelDataItem]:
+async def list_models(
+    db_session: AsyncSession = Depends(get_session),
+) -> list[ModelDataItem]:
+    stmt = select(Model)
+    result = await db_session.execute(stmt)
+    models = result.scalars().all()
+
     return [
-        ModelDataItem(name=spec.name, description=spec.description)
-        for spec in MODEL_SPECS
-        if (MODEL_DIR / f"{spec.name}.joblib").is_file()
+        ModelDataItem(
+            name=m.name,
+            description=m.description,
+        )
+        for m in models
     ]
 
 
@@ -46,7 +58,27 @@ async def predict(
     ] = DEFAULT_MODEL,
     tag: Annotated[str | None, Query(max_length=50)] = None,
     user: User = Depends(get_user),
+    db_session: AsyncSession = Depends(get_session),
 ) -> list[int]:
-    result = await classify_csv(file, model_name)
-    # Здесь команда может сохранить user.id, model_name, result и tag.
+    if model_name not in await get_supported_model_names():
+        raise HTTPException(
+            status_code=404, detail=f"Unsupported model: {model_name}"
+        )  # TODO: change text
+
+    model = await get_model_by_name(db_session, model_name)
+    if model is None:
+        raise HTTPException(
+            status_code=404, detail=f"Model '{model_name}' not found"
+        )  # TODO: change text
+
+    result = await classify_csv(file, model.filepath)
+
+    db_session.add(
+        ModelRequest(
+            user_id=user.id,
+            model_id=model.id,
+            result=result,
+            tag=tag,
+        )
+    )
     return result
