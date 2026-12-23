@@ -1,0 +1,22 @@
+[
+  {
+    "name": "logreg_stats_v1",
+    "description": "Логистическая регрессия: 180 статистических признаков",
+    "filepath": "logreg_stats_v1.joblib"
+  },
+  {
+    "name": "dwt_random_forest",
+    "description": "Random Forest: 240 DWT-признаков",
+    "filepath": "dwt_random_forest.joblib"
+  },
+    {
+    "name": "g_boost_5_wrapped_ext",
+    "description": "XGBoost: 300 DWT-признаков",
+    "filepath": "g_boost_5_wrapped_ext.joblib"
+  },
+    {
+    "name": "baseline",
+    "description": "Контрольная модель на частотах меток",
+    "filepath": "baseline.joblib"
+  }
+]
