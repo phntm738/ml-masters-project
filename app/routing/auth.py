@@ -12,7 +12,10 @@ router = APIRouter(
 
 
 @router.post(
-    "/login", description="Authenticate user, returns JWT token", response_model=str
+    "/login",
+    summary="Авторизация пользователя",
+    description="Авторизует пользователя, возвращает JWT token",
+    response_model=str,
 )
 async def login(
     user_data: UserData, db_session: AsyncSession = Depends(get_session)
@@ -23,7 +26,8 @@ async def login(
 
 @router.post(
     "/register",
-    description="Register user, returns JWT token",
+    summary="Создание пользователя",
+    description="Создает пользователя, возвращает JWT token",
     response_model=str,
     status_code=status.HTTP_201_CREATED,
 )
@@ -36,7 +40,7 @@ async def register(
 
 @router.post(
     "/change-password",
-    description="Change password",
+    summary="Смена пароля пользователя",
     response_model=str,
 )
 async def change_user_password(

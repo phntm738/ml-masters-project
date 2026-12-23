@@ -4,7 +4,7 @@ from typing import Annotated
 from auth import get_user
 from database import get_session
 from database.models import ModelRequest, User
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from models.responses import HistoryItem
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,10 +12,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 router = APIRouter(tags=["Service"])
 
 
+def check_timestamps(date_from: datetime | None, date_to: datetime | None) -> None:
+    if date_from is not None and date_to is not None and date_from > date_to:
+        raise HTTPException(
+            status_code=400, detail="Дата начала не может быть позже даты окончания"
+        )
+
+
 @router.get(
     "/history",
     response_model=list[HistoryItem],
-    summary="Get prediction history",
+    summary="Получение истории запросов",
+    description="Получение истории запросов пользователя, поддерживает фильтрацию по дате и пагинацию",  # noqa: E501
 )
 async def get_history(
     dt_from: Annotated[datetime | None, Query(title="Timestamp from")] = None,
@@ -25,6 +33,7 @@ async def get_history(
     user: User = Depends(get_user),
     db_session: AsyncSession = Depends(get_session),
 ) -> list[HistoryItem]:
+    check_timestamps(dt_from, dt_to)
     query = select(ModelRequest).where(ModelRequest.user_id == user.id)
 
     if dt_from is not None:
@@ -57,7 +66,8 @@ async def get_history(
 @router.delete(
     "/history",
     response_model=str,
-    summary="Delete prediction history",
+    summary="Удаление истории запросов",
+    description="Удаление истории запросов пользователя, поддерживает фильтрацию по дате",  # noqa: E501
 )
 async def delete_history(
     dt_from: Annotated[datetime | None, Query(title="Timestamp from")] = None,
@@ -65,6 +75,7 @@ async def delete_history(
     user: User = Depends(get_user),
     db_session: AsyncSession = Depends(get_session),
 ) -> str:
+    check_timestamps(dt_from, dt_to)
     query = delete(ModelRequest).where(ModelRequest.user_id == user.id)
 
     if dt_from is not None:

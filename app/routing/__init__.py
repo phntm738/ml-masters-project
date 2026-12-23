@@ -1,5 +1,4 @@
 from fastapi import APIRouter
-
 from routing.auth import router as auth_router
 from routing.history import router as history_router
 from routing.models import router as model_router

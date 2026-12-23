@@ -62,14 +62,12 @@ async def predict(
 ) -> list[int]:
     if model_name not in await get_supported_model_names():
         raise HTTPException(
-            status_code=404, detail=f"Unsupported model: {model_name}"
-        )  # TODO: change text
+            status_code=404, detail=f"Неподдерживаемая модель: {model_name}"
+        )
 
     model = await get_model_by_name(db_session, model_name)
     if model is None:
-        raise HTTPException(
-            status_code=404, detail=f"Model '{model_name}' not found"
-        )  # TODO: change text
+        raise HTTPException(status_code=404, detail=f"Модель '{model_name}' не найдена")
 
     result = await classify_csv(file, model.filepath)
 

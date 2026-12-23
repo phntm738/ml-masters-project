@@ -4,6 +4,7 @@ import time
 from config import INFO, START_TIME
 from database import ping_db
 from fastapi import APIRouter
+from fastapi.responses import PlainTextResponse
 from models.responses import StatusResponse
 
 from core import check_models
@@ -14,13 +15,14 @@ router = APIRouter(
 )
 
 
-@router.get("/ping", response_model=str)
+@router.get("/ping", summary="Проверка доступности сервиса", response_model=str)
 async def ping() -> str:
     return "ok"
 
 
 @router.get(
     "/status",
+    summary="Проверка состояния сервиса",
     response_model=StatusResponse,
 )
 async def status() -> StatusResponse:
@@ -34,15 +36,11 @@ async def status() -> StatusResponse:
 
 @router.get(
     "/info",
+    summary="Краткое описание сервиса",
     response_model=str,
 )
-async def info() -> str:
-    return INFO
-
-
-@router.get("/stats")
-async def stats():
-    raise NotImplementedError()
+async def info() -> PlainTextResponse:
+    return PlainTextResponse(INFO)
 
 
 __all__ = ["router"]
